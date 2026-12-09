@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Cairn — Learning Roadmap & Study Planner</title>
+    <meta name="description" content="Cairn turns “I want to learn X” into a clear roadmap, a daily plan and visible progress. Local-first study planner with roadmaps, a focus timer, flashcards and an offline AI planner." />
+    <meta name="theme-color" content="#5046e5" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cairn — Mark your path. Master your craft." />
+    <meta property="og:description" content="Roadmaps, a smart weekly planner, focus timer, spaced-repetition flashcards and progress analytics — all local-first." />
+    <meta property="og:image" content="https://knshielim.github.io/AIStudyApp/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Apply theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var raw = localStorage.getItem('cairn:theme');
+          var t = raw ? JSON.parse(raw) : { theme: 'system', accent: 'indigo' };
+          var dark = t.theme === 'dark' || (t.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.documentElement.dataset.accent = t.accent || 'indigo';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>Cairn needs JavaScript to run.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

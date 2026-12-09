@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────── Cairn design tokens ─────────────
+   Colours are stored as "r g b" channels so Tailwind can apply alpha. */
+:root {
+  color-scheme: light;
+  --bg: 247 247 251;
+  --surface: 255 255 255;
+  --surface-2: 243 243 248;
+  --surface-3: 234 234 242;
+  --border: 230 230 239;
+  --border-strong: 208 208 222;
+  --fg: 22 22 38;
+  --fg-muted: 84 86 108;
+  --fg-subtle: 108 110 132;
+
+  --n-50: 248 248 251; --n-100: 240 240 246; --n-200: 226 226 236; --n-300: 203 204 218;
+  --n-400: 160 162 182; --n-500: 118 120 142; --n-600: 88 90 112; --n-700: 62 63 82;
+  --n-800: 38 38 54; --n-900: 22 22 34;
+
+  /* Brand: Cairn indigo (overridden by [data-accent]) */
+  --primary: 80 70 229;
+  --primary-strong: 64 54 204;
+  --primary-soft: 237 236 253;
+  --primary-text: 67 56 202;
+  --primary-fg: 255 255 255;
+
+  /* Secondary brand: ember (streaks, highlights) */
+  --accent: 245 158 11;
+  --accent-soft: 255 243 219;
+  --accent-text: 157 72 8;
+
+  --success: 22 163 74;  --success-soft: 220 247 230; --success-text: 21 115 55;
+  --warning: 217 119 6;  --warning-soft: 254 243 205; --warning-text: 146 64 14;
+  --danger: 220 38 38;   --danger-soft: 254 228 228;  --danger-text: 175 27 27;
+  --info: 37 99 235;     --info-soft: 221 234 254;    --info-text: 29 78 216;
+
+  --radius-sm: 8px; --radius-md: 10px; --radius-lg: 12px; --radius-xl: 14px; --radius-card: 16px;
+  --shadow-xs: 0 1px 2px rgb(20 20 50 / 0.05);
+  --shadow-card: 0 1px 2px rgb(20 20 50 / 0.04), 0 4px 16px -6px rgb(20 20 50 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(20 20 50 / 0.04), 0 12px 28px -10px rgb(40 30 120 / 0.16);
+  --shadow-pop: 0 10px 40px -8px rgb(20 20 50 / 0.25), 0 2px 6px rgb(20 20 50 / 0.06);
+
+  --z-nav: 30; --z-overlay: 40; --z-modal: 50; --z-toast: 60;
+  --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 360ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: 12 12 20;
+  --surface: 21 21 33;
+  --surface-2: 28 28 43;
+  --surface-3: 38 38 56;
+  --border: 41 41 60;
+  --border-strong: 62 62 86;
+  --fg: 236 236 246;
+  --fg-muted: 168 170 194;
+  --fg-subtle: 138 140 165;
+
+  --n-50: 22 22 34; --n-100: 30 30 45; --n-200: 44 44 62; --n-300: 64 64 86; --n-400: 100 102 126;
+  --n-500: 132 134 158; --n-600: 168 170 194; --n-700: 200 201 220; --n-800: 226 226 238; --n-900: 244 244 250;
+
+  --primary: 99 88 238;
+  --primary-strong: 120 110 245;
+  --primary-soft: 40 38 82;
+  --primary-text: 170 164 255;
+
+  --accent-soft: 62 42 14; --accent-text: 252 196 100;
+  --success-soft: 18 52 34; --success-text: 110 220 150;
+  --warning-soft: 60 40 10; --warning-text: 250 190 90;
+  --danger-soft: 66 22 26;  --danger-text: 252 140 140;
+  --info-soft: 22 38 72;    --info-text: 140 180 255;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 18px -8px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 14px 30px -10px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 14px 44px -8px rgb(0 0 0 / 0.7);
+}
+
+/* Accent presets — all keep white button text at ≥ 4.5:1 */
+[data-accent='violet'] { --primary: 124 58 237; --primary-strong: 109 40 217; --primary-soft: 243 236 254; --primary-text: 109 40 217; }
+[data-accent='ocean'] { --primary: 37 99 235; --primary-strong: 29 78 216; --primary-soft: 228 238 254; --primary-text: 29 78 216; }
+[data-accent='teal'] { --primary: 15 118 110; --primary-strong: 17 94 89; --primary-soft: 222 245 241; --primary-text: 15 108 100; }
+[data-accent='rose'] { --primary: 225 29 72; --primary-strong: 190 18 60; --primary-soft: 254 232 237; --primary-text: 190 18 60; }
+[data-accent='emerald'] { --primary: 4 120 87; --primary-strong: 6 95 70; --primary-soft: 222 247 236; --primary-text: 4 110 80; }
+[data-theme='dark'][data-accent='violet'] { --primary: 124 58 237; --primary-soft: 48 30 84; --primary-text: 196 170 255; }
+[data-theme='dark'][data-accent='ocean'] { --primary: 37 99 235; --primary-soft: 22 40 80; --primary-text: 140 182 255; }
+[data-theme='dark'][data-accent='teal'] { --primary: 15 118 110; --primary-soft: 16 52 50; --primary-text: 110 220 205; }
+[data-theme='dark'][data-accent='rose'] { --primary: 225 29 72; --primary-soft: 70 22 36; --primary-text: 255 150 175; }
+[data-theme='dark'][data-accent='emerald'] { --primary: 4 120 87; --primary-soft: 16 54 42; --primary-text: 110 225 175; }
+
+@layer base {
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: rgb(var(--primary) / 0.2); }
+  input, textarea, select, button { font: inherit; }
+}
+
+@layer components {
+  .card { @apply rounded-card border border-border bg-surface shadow-card; }
+  .chip-icon { @apply inline-flex shrink-0 items-center justify-center rounded-xl; }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: rgb(var(--border-strong)) transparent; }
+  .skeleton { @apply relative overflow-hidden rounded-md bg-surface-3; }
+  .skeleton::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(var(--surface) / 0.6), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+  .prose-cairn { @apply text-sm leading-relaxed text-fg; }
+  .prose-cairn h1 { @apply mb-3 mt-5 text-2xl font-bold; }
+  .prose-cairn h2 { @apply mb-2 mt-5 text-xl font-bold; }
+  .prose-cairn h3 { @apply mb-2 mt-4 text-lg font-semibold; }
+  .prose-cairn p { @apply my-2; }
+  .prose-cairn ul { @apply my-2 list-disc pl-5; }
+  .prose-cairn ol { @apply my-2 list-decimal pl-5; }
+  .prose-cairn a { @apply text-primary-text underline underline-offset-2; }
+  .prose-cairn code { @apply rounded bg-surface-3 px-1 py-0.5 font-mono text-[0.85em]; }
+  .prose-cairn pre { @apply my-3 overflow-x-auto rounded-lg bg-n-900 p-3 text-n-50; }
+  [data-theme='dark'] .prose-cairn pre { background: rgb(8 8 14); color: rgb(230 230 240); }
+  .prose-cairn pre code { @apply bg-transparent p-0 text-inherit; }
+  .prose-cairn blockquote { @apply my-3 border-l-4 border-primary/40 pl-3 text-fg-muted; }
+  .prose-cairn table { @apply my-3 w-full text-left; }
+  .prose-cairn th, .prose-cairn td { @apply border border-border px-2 py-1; }
+  .prose-cairn input[type='checkbox'] { @apply mr-1; }
+}
+
+/* highlight.js minimal theme */
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #c4b5fd; }
+.hljs-string, .hljs-attr { color: #86efac; }
+.hljs-number, .hljs-literal { color: #fdba74; }
+.hljs-comment { color: #9ca3af; font-style: italic; }
+.hljs-title, .hljs-function { color: #93c5fd; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* React Flow theming */
+.react-flow { --xy-background-color: transparent; }
+.react-flow__attribution { display: none; }
