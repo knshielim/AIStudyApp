@@ -1,0 +1,48 @@
+/** All user-facing copy that is shared across screens lives here so it can be translated later. */
+export const en = {
+  app: { name: 'Cairn', tagline: 'Mark your path. Master your craft.' },
+  nav: {
+    dashboard: 'Dashboard',
+    roadmap: 'Roadmap',
+    courses: 'My Courses',
+    calendar: 'Calendar',
+    progress: 'Progress',
+    goals: 'Goals',
+    assistant: 'AI Assistant',
+    notes: 'Notes',
+    flashcards: 'Flashcards',
+    focus: 'Focus Timer',
+    interview: 'Interview Prep',
+    projects: 'Projects',
+    journal: 'Journal',
+    achievements: 'Achievements',
+    settings: 'Settings',
+    design: 'Design System',
+    showcase: 'Showcase',
+  },
+  groups: { learn: 'Learn', practice: 'Practice', grow: 'Grow' },
+  types: { learn: 'Lesson', practice: 'Coding Exercise', review: 'Quick Review', project: 'Project Work' },
+  typeVerb: { learn: 'Learn', practice: 'Practice', review: 'Review', project: 'Build' },
+  common: {
+    save: 'Save',
+    cancel: 'Cancel',
+    delete: 'Delete',
+    edit: 'Edit',
+    add: 'Add',
+    create: 'Create',
+    undo: 'Undo',
+    search: 'Search',
+    viewAll: 'View all',
+    start: 'Start',
+  },
+  empty: {
+    plan: 'Nothing planned for today — a blank page is a fresh start. Let the assistant draft a plan in seconds.',
+    roadmaps: 'Pick a curated roadmap or build your own. Every expert started at stone one.',
+    courses: 'Track any course — Udemy, Coursera, YouTube playlists or uni modules — all in one place.',
+    notes: 'Your second brain starts here. Write a note, link it to a topic, turn it into flashcards.',
+    decks: 'Flashcards make knowledge stick. Create a deck or turn a note into cards.',
+    goals: 'A goal with a deadline is a plan. Set one and Cairn will tell you if you are on track.',
+  },
+} as const;
+
+export const t = en;
