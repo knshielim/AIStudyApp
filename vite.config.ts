@@ -7,8 +7,8 @@ import path from 'node:path';
 // GitHub Pages serves the app from /<repo-name>/.
 const base = process.env.VITE_BASE ?? '/AIStudyApp/';
 
-export default defineConfig(({ command }) => ({
-  base: command === 'serve' ? '/' : base,
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'serve' && !isPreview ? '/' : base,
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
   plugins: [
     react(),

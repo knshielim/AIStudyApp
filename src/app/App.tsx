@@ -27,7 +27,7 @@ export function App() {
   return (
     <TooltipProvider>
       {onboarded || isShowcase ? (
-        <RouterProvider router={router} />
+        <RouterProvider router={router} future={{ v7_startTransition: true }} />
       ) : (
         <Suspense fallback={<Splash />}>
           <Onboarding />

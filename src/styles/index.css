@@ -37,6 +37,8 @@
   --danger: 220 38 38;   --danger-soft: 254 228 228;  --danger-text: 175 27 27;
   --info: 37 99 235;     --info-soft: 221 234 254;    --info-text: 29 78 216;
 
+  /* Categorical chart palette (validated: CVD + contrast, light surface) */
+  --cat-1: #5046e5; --cat-2: #0d9488; --cat-3: #d97706; --cat-4: #db2777; --cat-5: #0284c7; --cat-6: #7c3aed;
   --radius-sm: 8px; --radius-md: 10px; --radius-lg: 12px; --radius-xl: 14px; --radius-card: 16px;
   --shadow-xs: 0 1px 2px rgb(20 20 50 / 0.05);
   --shadow-card: 0 1px 2px rgb(20 20 50 / 0.04), 0 4px 16px -6px rgb(20 20 50 / 0.06);
@@ -75,6 +77,7 @@
   --danger-soft: 66 22 26;  --danger-text: 252 140 140;
   --info-soft: 22 38 72;    --info-text: 140 180 255;
 
+  --cat-1: #7b73ff; --cat-2: #0fa596; --cat-3: #d97706; --cat-4: #ec4899; --cat-5: #0ea5e9; --cat-6: #a855f7;
   --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 18px -8px rgb(0 0 0 / 0.5);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 14px 30px -10px rgb(0 0 0 / 0.6);

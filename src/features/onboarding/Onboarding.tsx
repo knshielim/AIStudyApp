@@ -11,7 +11,7 @@ import { buildDemoData } from '@/lib/seed';
 import { cn } from '@/lib/utils';
 import { useStore } from '@/store';
 
-const avatars = ['🦉', '🦊', '🐼', '🐧', '🦄', '🐙', '🌱', '🚀', '🧠', '⚡'];
+const avatars = ['🦉', '🦊', '🐼', '🐧', '🦄', '🐙', '🌱', '🚀', '🧠'];
 const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const windows = [
   { id: 'morning', label: 'Mornings', range: { start: '07:00', end: '09:00' } },
