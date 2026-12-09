@@ -59,6 +59,7 @@ export default {
         'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
         'scale-in': { from: { opacity: '0', transform: 'scale(.96)' }, to: { opacity: '1', transform: 'scale(1)' } },
         twinkle: { '0%,100%': { opacity: '.35' }, '50%': { opacity: '1' } },
+        draw: { from: { strokeDashoffset: '16' }, to: { strokeDashoffset: '0' } },
         float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-4px)' } },
       },
       animation: {
@@ -66,6 +67,7 @@ export default {
         'fade-in': 'fade-in var(--dur-base) var(--ease-out)',
         'scale-in': 'scale-in var(--dur-base) var(--ease-out)',
         twinkle: 'twinkle 3s ease-in-out infinite',
+        draw: 'draw 250ms ease-out',
         float: 'float 4s ease-in-out infinite',
       },
     },
